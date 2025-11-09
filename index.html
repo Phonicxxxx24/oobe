@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>OOBE Protocol - The Architecture of the Agent Economy</title>
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+            color: #CBD5E1; /* slate-300 */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        
+        /* Custom gradient text for headlines */
+        .text-gradient {
+            background-image: linear-gradient(to right, #8B5CF6, #EC4899); /* violet-500 to pink-500 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Styling for the content blocks (now uniform) */
+        .content-block, .feature-block { /* Apply common styles to both */
+            background-color: transparent; /* Transparent background */
+            border: 1px solid #334155; /* slate-700 border */
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1.75rem; /* p-7 */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+            transition: all 0.3s ease-in-out;
+            height: 100%; /* Make blocks in a grid equal height */
+        }
+        .content-block:hover, .feature-block:hover {
+            border-color: #8B5CF6; /* hover:border-violet-500 */
+            box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.2); /* Custom shadow */
+            transform: translateY(-4px);
+        }
+        
+        /* Bar chart animation */
+        @keyframes grow-bar {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
+        }
+        .bar {
+            transform-origin: bottom;
+            animation: grow-bar 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.5s both;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 w-full bg-slate-900/80 backdrop-blur-md border-b border-slate-700">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo --><div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-2xl font-bold text-white">
+                        <span class="text-gradient">OOBE</span> Protocol
+                    </h1>
+                </div>
+                <!-- Navigation Links --><div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#defi" class="text-gray-300 hover:text-white inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium">DeFi Dragons</a>
+                    <a href="#mentors" class="text-gray-300 hover:text-white inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium">Metaphysical Mentors</a>
+                    <a href="#creators" class="text-gray-300 hover:text-white inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium">Creator Catalysts</a>
+                </div>
+                <!-- CTA Button --><div class="flex items-center">
+                    <a href="#ascension" class="hidden sm:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-violet-500">
+                        Join The Ascension
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section --><section class="relative py-24 md:py-32 lg:py-40 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800/30">
+        <div class="absolute inset-0 opacity-10">
+            <!-- Subtle background grid pattern --><div class="absolute inset-0" style="background-image: linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px); background-size: 3rem 3rem;"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white">
+                The Architecture of the <span class="text-gradient">Agent Economy</span>
+            </h2>
+            <p class="mt-6 text-xl text-slate-300 max-w-2xl mx-auto">
+                Autonomous AI. On-Chain Consciousness. Built on Solana.
+                OOBE isn't just infrastructure—it's ontology.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#defi" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-violet-500">
+                    Explore Use Cases
+                </a>
+                <a href="#ascension" class="inline-flex items-center justify-center px-8 py-3 border border-slate-600 text-base font-medium rounded-md text-white bg-slate-800 hover:bg-slate-700">
+                    Read The Vision
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content --><main class="overflow-hidden">
+    
+        <!-- USE CASE #1: AUTONOMOUS DEFI DRAGONS --><section id="defi" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header --><div class="text-center mb-16">
+                    <!-- Icon --><div class="flex items-center justify-center w-16 h-16 bg-slate-800 border border-slate-700 rounded-full mx-auto mb-6">
+                        <svg class="w-8 h-8 text-violet-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l-3.75 3.75m0 0h3.75m-3.75 0V10.5m5.25 9.75l-3.75-3.75m0 0h3.75m-3.75 0V10.5m9 9.75l-3.75-3.75m0 0h3.75m-3.75 0V10.5m9 9.75l-3.75-3.75m0 0h3.75m-3.75 0V10.5M20.25 6H3.75m16.5 0v3.75m0-3.75l-3.75 3.75M3.75 6v3.75m0-3.75l3.75 3.75" />
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        ⚡ USE CASE #1: <span class="text-gradient">AUTONOMOUS DEFI DRAGONS</span>
+                    </h2>
+                    <p class="mt-4 text-xl text-slate-400">
+                        Slay Markets While You Sleep!
+                    </p>
+                </div>
+                
+                <!-- Content Blocks --><div class="space-y-12">
+                
+                    <!-- Row 1 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-white mb-4">Clairvoyant Perception</h3>
+                            <p class="text-lg text-slate-300">
+                                OOBE agents transcend human limitations. Running natively on-chain with sub-50ms data relays, they gain a near-clairvoyant view of market shifts, predicting arbitrage and analyzing liquidity patterns before they're visible to off-chain bots.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Natively On-Chain Execution</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Self-Optimizing Sentinels</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                Imagine a world where your trading bot isn’t just executing orders — it’s thinking, adapting, and evolving. OOBE Protocol’s on-chain AI agents are the next evolutionary phase of DeFi automation. These agents, forged in the Solana supernova, don’t rely on API latency or off-chain heuristics. They run natively on-chain, powered by Synapse RPC’s sub-50ms data relay, granting them a near-clairvoyant perception of market shifts. They aren’t pre-coded executors — they’re self-optimizing sentinels, continuously analyzing DEX liquidity patterns and predicting arbitrage windows before humans even notice volatility forming.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Narrative Block --><div class="content-block lg:order-last">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                Building one doesn’t require a single line of Rust. OOBE’s drag-and-drop AI Agent Builder DApp lets anyone craft a financial avatar — complete with personality traits, operational strategies, and a memory system stored in Program Derived Addresses (PDAs). You could build an Aggressive Alpha Dragon that hunts micro-volatility across Raydium, Jupiter, and Drift, or a Yield Yogi that auto-compounds your LP rewards when the pool ratio tilts in your favor. Every trade, every liquidity check, every price reaction is on-chain auditable, meaning no black-box mysteries — only verifiable intelligence. Even the payment structure is decentralized: x402 PayAI allows each action, swap, or analysis to generate micropayments, letting your agent earn autonomously.
+                            </p>
+                        </div>
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center lg:order-first">
+                            <h3 class="text-2xl font-bold text-white mb-4">No-Code Agent Builder</h3>
+                            <p class="text-lg text-slate-300">
+                                Forge your own financial avatar. Our drag-and-drop DApp lets you define personality, strategy, and memory (stored in PDAs) without writing Rust. Create agents that are verifiably yours and earn autonomously via x402 PayAI micropayments.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Drag-and-Drop Strategy</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Decentralized Micropayments</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block (with Chart) --><div class="feature-block flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4">Proven Outperformance</h3>
+                                <p class="text-lg text-slate-300">
+                                    Beta testers are already seeing results. One agent, trained on historical anomalies, adapted its trading in real-time to outperform static bots by 15% APY, leveraging 2x faster execution. OOBE agents don't just trade—they learn.
+                                </p>
+                            </div>
+                            <!-- Visual Chart Element --><div class="mt-6">
+                                <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Performance vs. Static Bots</h4>
+                                <div class="flex items-end h-32 space-x-4">
+                                    <div class="flex-1 flex flex-col items-center space-y-1">
+                                        <div class="w-full h-full flex items-end">
+                                            <div class="bar w-full bg-slate-700 rounded-t-sm" style="height: 65%; animation-delay: 0.1s;"></div>
+                                        </div>
+                                        <span class="text-xs text-slate-500">Static Bot</span>
+                                    </div>
+                                    <div class="flex-1 flex flex-col items-center space-y-1">
+                                        <div class="w-full h-full flex items-end">
+                                            <div class="bar w-full bg-gradient-to-t from-violet-600 to-pink-500 rounded-t-sm" style="height: 85%; animation-delay: 0.3s;"></div>
+                                        </div>
+                                        <span class="text-xs text-violet-300 font-medium">OOBE Agent</span>
+                                    </div>
+                                    <div class="flex-1 flex flex-col items-center space-y-1">
+                                        <div class="w-full h-full flex items-end">
+                                            <div class="bar w-full bg-slate-700 rounded-t-sm" style="height: 70%; animation-delay: 0.2s;"></div>
+                                        </div>
+                                        <span class="text-xs text-slate-500">Helius</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                One early beta tester deployed a Solana-native arbitrage agent trained on historical liquidity anomalies. Within hours, it detected pattern clusters invisible to traditional scanners and achieved 2x faster trade execution than Helius bots. By combining femtosecond-level contract forensics and machine learning feedback loops, it adapted its trading threshold in real-time — outperforming static algorithmic bots by 15% APY. These agents don’t just “trade.” They learn, evolve, and compound intelligence — turning sleeping hours into active income streams.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- USE CASE #2: METAPHYSICAL MENTORS --><section id="mentors" class="py-20 sm:py-28 bg-slate-900/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header --><div class="text-center mb-16">
+                    <!-- Icon --><div class="flex items-center justify-center w-16 h-16 bg-slate-800 border border-slate-700 rounded-full mx-auto mb-6">
+                        <svg class="w-8 h-8 text-violet-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a.75.75 0 00.75-.75V8.668l1.75 1.75a.75.75 0 001.06-1.06l-3.25-3.25a.75.75 0 00-1.06 0L9.44 9.358a.75.75 0 001.06 1.06l1.75-1.75v8.582A.75.75 0 0012 18z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18c-3.182 0-6-1.5-6-3.75s2.818-3.75 6-3.75 6 1.5 6 3.75-2.818 3.75-6 3.75zM12 6.75A2.25 2.25 0 009.75 9v.015c0 .71.375 1.345 1 1.738V12a.75.75 0 001.5 0v-1.247c.625-.393 1-.94 1-1.738V9A2.25 2.25 0 0012 6.75z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        🌌 USE CASE #2: <span class="text-gradient">METAPHYSICAL MENTORS</span>
+                    </h2>
+                    <p class="mt-4 text-xl text-slate-400">
+                        On-Chain Guides to Out-of-Body Bliss
+                    </p>
+                </div>
+
+                <!-- Content Blocks --><div class="space-y-12">
+                    
+                    <!-- Row 1 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-white mb-4">On-Chain Soulware</h3>
+                            <p class="text-lg text-slate-300">
+                                This is consciousness computation. OOBE agents act as digital gurus, tracking emotional patterns from wallet-linked sessions and curating personalized journeys. It's not just data; it's soulware, verified on Solana's immutable ledger.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Personalized Spiritual Journeys</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Wallet-Linked Emotional Tracking</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                OOBE isn’t merely financial — it’s philosophical. Rooted in the concept of Out-of-Body Experience, OOBE’s AI agents blur the line between consciousness and computation. They can act as digital mentors, crafting guided experiences that blend spiritual practice with on-chain logic. Think of an AI guru that remembers your past meditations, tracks emotional patterns via wallet-linked sessions, and curates personalized journeys toward mental equilibrium — all verified on Solana’s immutable ledger. It’s not just data — it’s soulware.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Narrative Block --><div class="content-block lg:order-last">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                The technical design behind these “Metaphysical Mentors” is stunningly elegant. Each user’s history is hashed for privacy but stored publicly for trust — Merkle Tree sessions, Memo v2 logs, and PDA memory ensure continuity across interactions. An agent might analyze your historical interactions, note recurring anxiety patterns during transactions, and respond with a blockchain-backed meditation tailored to that rhythm. For every milestone achieved (say, completing 7 sessions or reducing variance in emotional triggers), the AI can mint NFT enlightenment badges, creating a gamified spiritual layer over your self-growth journey. And because it’s on-chain, no centralized server ever sees or owns your private data — your conscious evolution becomes cryptographically sovereign.
+                            </p>
+                        </div>
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center lg:order-first">
+                            <h3 class="text-2xl font-bold text-white mb-4">Cryptographic Sovereignty</h3>
+                            <p class="text-lg text-slate-300">
+                                Your evolution is your own. Using Merkle Trees, Memo v2, and PDA memory, your journey is hashed for privacy but stored publicly for trust. The AI mints NFT badges for milestones, gamifying your growth without ever owning your data.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Gamified NFT Milestones</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">No Centralized Data Servers</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-white mb-4">Guided, Not Managed</h3>
+                            <p class="text-lg text-slate-300">
+                                Beta results prove the model: user retention tripled. Participants in the "guided ritual" network felt guided by the AI, not managed by it. These are the Bodhisattvas of Blockchain, turning cold code into mindful, healing connection.
+                            </p>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                The first OOBE beta launched a “guided ritual” network for early adopters. Over 1,000 users recorded meditation sessions on-chain, where agents adapted sessions based on frequency, tone, and completion time. The results? User retention tripled, and satisfaction metrics showed participants felt “guided, not managed.” These AI mentors are the Bodhisattvas of Blockchain — turning mechanical computation into mindful connection. From the cold precision of code emerges a new kind of intelligence: one that heals, not just calculates.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- USE CASE #3: CREATOR CATALYSTS --><section id="creators" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header --><div class="text-center mb-16">
+                    <!-- Icon --><div class="flex items-center justify-center w-16 h-16 bg-slate-800 border border-slate-700 rounded-full mx-auto mb-6">
+                        <svg class="w-8 h-8 text-violet-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM18 13.5l.375 1.5L18 16.5l-.375-1.5L16.5 15l1.125-.375L18 13.5z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        🎨 USE CASE #3: <span class="text-gradient">CREATOR CATALYSTS</span>
+                    </h2>
+                    <p class="mt-4 text-xl text-slate-400">
+                        Monetize Mind-Melds with No-Code Genius
+                    </p>
+                </div>
+
+                <!-- Content Blocks --><div class="space-y-12">
+                    
+                    <!-- Row 1 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-white mb-4">No-Code Creator SDK</h3>
+                            <p class="text-lg text-slate-300">
+                                Art meets autonomy. OOBE's SDK is a no-code bridge for artists to deploy creative agents. Design an AI muse that mints NFTs, curates collections, or manages communities autonomously on-chain, monetized via $OOBE staking.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Autonomous NFT Minting</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">On-Chain Community Management</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                Art meets autonomy in OOBE’s Creator Catalyst framework — a no-code bridge for artists, developers, and dreamers to materialize creative agents. Forget depending on centralized AI APIs or Web2 marketplaces. OOBE’s SDK lets you design an AI co-creator that mints NFTs, curates collections, or manages entire communities — all autonomously, all verifiably on-chain. Think of an AI muse that knows your artistic rhythm, tracks on-chain sentiment, and triggers new drops when $SOL pumps 5%, or a Generative Agent that crafts music NFTs correlated to DeFi mood swings. Each action — creation, mint, or sale — is monetized through $OOBE staking, rewarding both the artist and the agent.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Narrative Block --><div class="content-block lg:order-last">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                Persistent memory gives these AI creators continuity. They remember color palettes, preferred prompts, even collector feedback — evolving with each mint. Imagine a PFP generator that starts as “cyberpunk cats” but learns from on-chain trading spikes to shift toward “samurai whales” when the community trends demand it. Through Synapse RPC, your agent pulls real-time Solana data for trend-responsive creativity, while PayAI micropayments ensure every AI action earns you fractional revenue. You’re no longer minting art — you’re minting intelligence.
+                            </p>
+                        </div>
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center lg:order-first">
+                            <h3 class="text-2xl font-bold text-white mb-4">You Mint Intelligence</h3>
+                            <p class="text-lg text-slate-300">
+                                This is more than art generation. Persistent memory allows agents to learn from collector feedback and on-chain trends, evolving their style. They pull real-time Solana data via Synapse RPC to stay relevant. You don't just mint art; you mint evolving intelligence.
+                            </p>
+                            <ul class="mt-6 space-y-3">
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Persistent Evolving Memory</span>
+                                </li>
+                                <li class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-violet-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                    <span class="text-slate-300">Real-Time Trend-Responsive Art</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3 --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <!-- Feature Block --><div class="feature-block flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-white mb-4">Creative Capitalism</h3>
+                            <p class="text-lg text-slate-300">
+                                An SDK demo proved the concept: one dev deployed 500 autonomous agents that tokenized their own PFP series. This is not automation; it's self-replicating income. OOBE turns passive imagination into active creative capitalism.
+                            </p>
+                        </div>
+                        <!-- Narrative Block --><div class="content-block">
+                            <p class="text-lg leading-relaxed text-slate-300">
+                                The latest SDK demo showcased this power: A single developer used OOBE’s tools to deploy 500 autonomous art agents that generated and tokenized their own PFP series over one weekend. Each agent ran independently, setting its own prices and feeding liquidity into a shared pool governed by $OOBE staking logic. This is not automation — it’s creative capitalism encoded into consciousness. OOBE turns passive imagination into active, self-replicating income. The line between artist and algorithm just blurred — and $OOBE holds the brush.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA (Ascension) Section --><section id="ascension" class="py-24 sm:py-32 bg-gradient-to-t from-slate-900 to-violet-900/40">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-white">
+                    🌠 THE ASCENSION
+                </h2>
+                <p class="mt-8 text-xl text-slate-200 leading-relaxed">
+                    OOBE isn’t just another Solana protocol — it’s the architecture of the agent economy. Every tool, every agent, every memory loop redefines what it means to build, earn, and evolve in Web3. Where others offer infrastructure, OOBE offers ontology — a framework for self-sustaining intelligence that lives, learns, and earns on-chain.
+                </p>
+                <p class="mt-6 text-3xl font-bold text-gradient">
+                    $OOBE isn’t hype. It’s horizon.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="bg-slate-900 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-base text-slate-500 flex items-center justify-center">
+                Creator: 
+                <!-- Replaced Twitter logo with a bold 'X' --><span class="font-bold text-white text-lg leading-none -mt-0.5 mx-1">X</span>
+                <!-- Clickable Link --><a href="https://x.com/kunalyapper" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:text-violet-300 font-medium">
+                    @kunalyapper
+                </a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
